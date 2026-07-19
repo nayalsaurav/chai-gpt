@@ -1,13 +1,13 @@
 "use server";
+import { requireUser } from "@/features/auth/action/require-auth";
 import { prisma } from "@/lib/db";
-import { auth } from "@clerk/nextjs/server";
 
 export async function startNewChat() {
-    const { userId } = await auth.protect();
+    const user = await requireUser()
 
     const conversation = await prisma.conversation.create({
         data: {
-            userId,
+            userId: user.id,
             title: "New Chat"
         }
     });

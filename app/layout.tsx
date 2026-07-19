@@ -22,11 +22,9 @@ export default function RootLayout({
       className={cn("antialiased", "font-sans", outfit.variable, oxaniumHeading.variable)}
     >
       <body>
-        <ThemeProvider>
-          <Providers>
-            {children}
-          </Providers>
-        </ThemeProvider>
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   )

@@ -1,20 +1,25 @@
 "use client";
 
 import { AppSidebar } from "@/features/conversation/component/app-sidebar";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 
 export function ChatShell({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className="min-h-svh overflow-hidden flex flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 px-4 border-b">
+
+      <SidebarInset className="flex h-svh flex-col overflow-hidden">
+        <header className="sticky top-0 z-50 flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
           <SidebarTrigger />
-          {/* <div className="w-px h-4 bg-border mx-1" /> */}
         </header>
-        <div className="flex flex-1 flex-col p-4">
+
+        <main className="flex-1 overflow-y-auto p-4">
           {children}
-        </div>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );
