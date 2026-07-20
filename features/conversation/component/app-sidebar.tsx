@@ -47,6 +47,7 @@ import {
     useDeleteConversation,
     useUpdateConversation,
 } from "@/features/conversation/hook/use-conversation"
+import Image from "next/image"
 
 type Conversation = NonNullable<ReturnType<typeof useConversations>["data"]>[number];
 
@@ -274,13 +275,17 @@ export function AppSidebar() {
         <Sidebar collapsible="icon">
             <SidebarHeader>
                 <div className="flex items-center justify-between group-data-[state=collapsed]:flex-col group-data-[state=collapsed]:gap-4">
-                    <span className="font-heading text-base font-semibold tracking-tight">
-                        <span className="group-data-[state=collapsed]:hidden">
-                            chai<span className="text-primary">GPT</span>
-                        </span>
-                        <span className="group-data-[state=collapsed]:inline text-primary font-bold text-lg">
-                            c
-                        </span>
+
+                    <Image
+                        src="/logo.png"
+                        alt="ChaiGPT"
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0"
+                    />
+
+                    <span className="font-heading text-base font-semibold tracking-tight group-data-[state=collapsed]:hidden">
+                        chai<span className="text-primary">GPT</span>
                     </span>
                     <div className="flex items-center group-data-[state=collapsed]:flex-col group-data-[state=collapsed]:gap-2">
                         <Tooltip>

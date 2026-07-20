@@ -96,7 +96,7 @@ export function ChatMessages({
                         <MessageRow
                             key={message.id}
                             isUser={isUser}
-                            avatarSrc={isUser ? user?.imageUrl : undefined}
+                            avatarSrc={isUser ? user?.imageUrl : '/logo.png'}
                             avatarName={isUser ? user?.fullName ?? "You" : "AI"}
                         >
                             <Message
