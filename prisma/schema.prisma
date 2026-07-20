@@ -27,12 +27,21 @@ model User {
 
 model Conversation {
   id            String   @id @default(cuid())
+
   userId        String
+
   title         String   @default("New Chat")
-  model         String? // e.g. openai/gpt-4.1 — per-thread model override
+  model         String?
   systemPrompt  String?  @db.Text
+
   isPinned      Boolean  @default(false)
   isArchived    Boolean  @default(false)
+
+  parentConversationId String?
+  parentConversation   Conversation? @relation("ConversationBranch", fields: [parentConversationId], references: [id])
+  branches             Conversation[] @relation("ConversationBranch")
+  forkedFromMessageId String?
+
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   lastMessageAt DateTime @default(now())
@@ -40,9 +49,8 @@ model Conversation {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   messages Message[]
-
   @@index([userId, lastMessageAt(sort: Desc)])
-  @@index([userId, isPinned, lastMessageAt(sort: Desc)])
+  @@index([parentConversationId])
 }
 
 enum MessageRole {
@@ -58,15 +66,10 @@ enum MessageStatus {
   ERROR
 }
 
-
 model Message {
   id             String @id @default(cuid())
 
   conversationId String
-
-  parentId       String?
-  parent         Message?  @relation("MessageBranch", fields: [parentId], references: [id], onDelete: Cascade)
-  children       Message[] @relation("MessageBranch")
 
   role           MessageRole
   status         MessageStatus @default(COMPLETE)
@@ -81,5 +84,4 @@ model Message {
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([conversationId])
-  @@index([parentId])
 }

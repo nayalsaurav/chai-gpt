@@ -23,10 +23,8 @@ function toUIMessageParts(
 export async function loadChatMessages(
     conversationId: string
 ): Promise<UIMessage[]> {
-    const rows = await prisma.message.findMany({
-        where: { conversationId },
-        orderBy: { createdAt: "asc" },
-    });
+
+    const rows = await buildConversationHistory(conversationId);
 
     return rows.map((row) => ({
         id: row.id,
@@ -88,4 +86,75 @@ export async function saveChatMessages(
                     : conversation.title,
         },
     });
+}
+
+
+async function buildConversationHistory(conversationId: string) {
+    const chain = [];
+
+    let current = await prisma.conversation.findUnique({
+        where: { id: conversationId },
+    });
+
+    if (!current) return [];
+
+    while (current) {
+        chain.unshift(current);
+
+        if (!current.parentConversationId) break;
+
+        current = await prisma.conversation.findUnique({
+            where: {
+                id: current.parentConversationId,
+            },
+        });
+    }
+
+    const history = [];
+
+    for (let i = 0; i < chain.length; i++) {
+        const conversation = chain[i];
+
+        const isLeaf = i === chain.length - 1;
+
+        if (isLeaf) {
+            const rows = await prisma.message.findMany({
+                where: {
+                    conversationId: conversation.id,
+                },
+                orderBy: {
+                    createdAt: "asc",
+                },
+            });
+
+            history.push(...rows);
+            continue;
+        }
+
+        const nextConversation = chain[i + 1];
+
+        const forkMessage = await prisma.message.findUnique({
+            where: {
+                id: nextConversation.forkedFromMessageId!,
+            },
+        });
+
+        if (!forkMessage) continue;
+
+        const rows = await prisma.message.findMany({
+            where: {
+                conversationId: conversation.id,
+                createdAt: {
+                    lte: forkMessage.createdAt,
+                },
+            },
+            orderBy: {
+                createdAt: "asc",
+            },
+        });
+
+        history.push(...rows);
+    }
+
+    return history;
 }
