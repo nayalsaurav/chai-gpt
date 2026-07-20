@@ -1,69 +1,131 @@
 # ChaiGPT Streaming App ☕️
+
 ### GenAI with JS (2026)
 
-ChaiGPT is a ChatGPT-like streaming chat application featuring autonomous AI web search (tool calling) and multi-track conversation branching.
+ChaiGPT is a ChatGPT-like streaming AI chat application featuring autonomous web search through tool calling and multi-track conversation branching. It provides real-time streaming responses, persistent chat history, and an intuitive branching interface for exploring multiple conversation paths.
 
 ---
 
 ## 🚀 Live Demo & Links
-- **Live URL:** [https://chaigpt.nayalsaurav.in](https://chaigpt.nayalsaurav.in)
-- **GitHub Repository:** [https://github.com/nayalsaurav/chai-gpt](https://github.com/nayalsaurav/chai-gpt)
-- **Demo Video:** *[Insert Demo Video Link]*
+
+- **Live Demo:** https://chaigpt.nayalsaurav.in
+- **GitHub Repository:** https://github.com/nayalsaurav/chai-gpt
+- **Demo Video:** _Coming Soon_
 
 ---
 
-## 🛠️ Technology Stack
-- **Frontend/Backend:** Next.js 16.2.6 (App Router), React 19.2.4, Tailwind CSS v4, shadcn/ui
-- **AI SDK:** Vercel AI SDK Core & React Hooks (`ai` v7.0.31, `@ai-sdk/react` v4.0.34)
-- **LLM Endpoint:** OpenRouter Client Integration (default: `gpt-4o-mini`)
-- **Web Search:** Tavily Search & Extract SDK (`@tavily/ai-sdk` v0.5.0)
-- **Database & Auth:** Neon Serverless PostgreSQL + Prisma ORM (v7.8.0), Clerk Authentication (v7.5.20)
-- **Cache Management:** TanStack React Query (v5.101.2)
-- **Package Manager:** Bun
+## ✨ Features
+
+- AI-powered streaming chat interface
+- Autonomous web search using AI tool calling
+- Real-time streaming responses
+- Multi-track conversation branching
+- Persistent chat history
+- Conversation management
+  - Rename conversations
+  - Pin conversations
+  - Archive conversations
+  - Delete conversations
+- Markdown rendering
+- Authentication with Clerk
+- Responsive UI
+- Dark & Light mode
 
 ---
 
-## 💡 Features & Implementation
+## 🛠 Tech Stack
 
-### Phase 1: Real-Time Web Search (AI Tools)
-- **Tool Integration:** Uses Tavily search (`searchWeb`, `searchNews`) and extraction (`extractPage`) in `app/api/chat/route.ts`.
-- **Dynamic Invocation:** LLM autonomously decides when to trigger search via Vercel AI SDK `tools` config based on prompt guidelines.
-- **Streaming response:** Streams tool executions and results back in real-time.
-- **Persistence:** Tool calls and search outputs are saved as JSON parts within the database using `saveChatMessages` in `chat-store.tsx`.
+### Frontend
 
-### Phase 2: Conversational Branching
-- **Database Schema:** Messages implement a self-referencing tree relation (`parentId` pointing to parent `Message` in `schema.prisma`).
-- **Branch Selector UI:** Multi-branch navigation components (`MessageBranch`, `MessageBranchContent`, `MessageBranchSelector`) in `components/ai-elements/message.tsx` allow sliding between message pathways.
-- **Conversation Management:** AppSidebar supports conversation renaming, pinning, archiving, and deletion via server actions.
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+
+### AI
+
+- Vercel AI SDK
+- OpenRouter
+- GPT-4o Mini
+- Tavily Search API
+
+### Backend
+
+- Next.js Route Handlers
+- Server Actions
+
+### Database
+
+- PostgreSQL (Neon)
+- Prisma ORM
+
+### Authentication
+
+- Clerk
+
+### State Management
+
+- TanStack React Query
+
+### Package Manager
+
+- Bun
 
 ---
 
-## 🗄️ Database Schema (ERD)
+## 🤖 AI Capabilities
+
+### Autonomous Web Search
+
+The AI can automatically decide when external information is required and perform live web searches without user intervention.
+
+Supported tools include:
+
+- Web Search
+- News Search
+- Web Page Extraction
+
+Search results are streamed back to the client and stored alongside the conversation for future reference.
+
+---
+
+## 🌳 Conversation Branching
+
+ChaiGPT supports conversation branching similar to ChatGPT.
+
+Features include:
+
+- Create alternative conversation paths from any message
+- Navigate between branches
+- Preserve complete conversation history
+- Store branches using a self-referencing message tree
+
+---
+
+## 🗄 Database Schema
 
 ```mermaid
 erDiagram
     User ||--o{ Conversation : owns
     Conversation ||--o{ Message : contains
-    Message }o--o| Message : "branching (parentId)"
+    Message }o--o| Message : "parentId"
 ```
 
 ---
 
-## 📁 Project Structure
-- `app/` - Next.js App Router endpoints, pages, and `api/chat/route.ts` API.
-- `features/` - Domain-specific logic (`ai` model/storage, `auth`, `conversation` sidebar/actions, `messages` CRUD & branching).
-- `components/` - Global primitives (shadcn UI) and custom elements (`ai-elements` for prompt inputs/branches/loaders).
-- `lib/` - Prisma client instantiation (`db.ts`) and global config.
+## ⚙️ Environment Variables
 
----
+Create a `.env` file.
 
-## 🔧 Environment Configuration (`.env`)
 ```env
-DATABASE_URL="postgresql://..."
-OPENROUTER_API_KEY="sk-or-v1-..."
-TAVILY_API_KEY="tvly-..."
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="pk_test_..."
-CLERK_SECRET_KEY="sk_test_..."
+DATABASE_URL=
+
+OPENROUTER_API_KEY=
+TAVILY_API_KEY=
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+
 NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
 NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/
 NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/
@@ -71,18 +133,49 @@ NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/
 
 ---
 
-## ⚡ Getting Started
+## 🚀 Getting Started
 
-1. **Install Dependencies:**
-   ```bash
-   bun install
-   ```
-2. **Setup Database:**
-   ```bash
-   bunx prisma db push
-   ```
-3. **Run Dev Server:**
-   ```bash
-   bun run dev
-   ```
-   *Access at [http://localhost:3000](http://localhost:3000)*
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/nayalsaurav/chai-gpt.git
+```
+
+### 2. Install dependencies
+
+```bash
+bun install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file and add the required API keys.
+
+### 4. Push the database schema
+
+```bash
+bunx prisma db push
+```
+
+### 5. Start the development server
+
+```bash
+bun run dev
+```
+
+Visit:
+
+```
+http://localhost:3000
+```
+
+---
+
+## 📦 Scripts
+
+```bash
+bun run dev      # Start development server
+bun run build    # Build application
+bun run start    # Start production server
+bun run lint     # Run linter
+```
