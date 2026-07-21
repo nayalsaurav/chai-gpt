@@ -10,7 +10,7 @@ ChaiGPT is a ChatGPT-like streaming AI chat application featuring autonomous web
 
 - **Live Demo:** https://chaigpt.nayalsaurav.in
 - **GitHub Repository:** https://github.com/nayalsaurav/chai-gpt
-- **Demo Video:** _Coming Soon_
+- **Demo Video :** [ link ](https://res.cloudinary.com/dcoqmeswp/video/upload/v1784648268/fkkqp11j31jekvsk1gyr.mp4)
 
 ---
 
