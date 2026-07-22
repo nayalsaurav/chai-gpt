@@ -10,7 +10,7 @@ ChaiGPT is a ChatGPT-like streaming AI chat application featuring autonomous web
 
 - **Live Demo:** https://chaigpt.nayalsaurav.in
 - **GitHub Repository:** https://github.com/nayalsaurav/chai-gpt
-- **Demo Video:** _Coming Soon_
+- **Demo Video :** [ link ](https://res.cloudinary.com/dcoqmeswp/video/upload/v1784648268/fkkqp11j31jekvsk1gyr.mp4)
 
 ---
 
@@ -105,10 +105,43 @@ Features include:
 ## 🗄 Database Schema
 
 ```mermaid
-erDiagram
-    User ||--o{ Conversation : owns
-    Conversation ||--o{ Message : contains
-    Message }o--o| Message : "parentId"
+flowchart LR
+    User --> Conversation
+    Conversation --> Message
+    Conversation --> Conversation
+
+    class User,Conversation,Message table;
+
+    classDef table fill:#4F46E5,stroke:#1E1B4B,stroke-width:2px,color:#fff;
+```
+
+---
+
+## Conversation Branching Visualization
+
+```mermaid
+flowchart LR
+    C1["Conversation A"]
+
+    M1["Message 1"]
+    M2["Message 2"]
+    M3["Message 3"]
+
+    C2["Branch B"]
+    C3["Branch C"]
+
+    B1["Message 4"]
+    B2["Message 5"]
+
+    C1 --> M1
+    M1 --> M2
+    M2 --> M3
+
+    M2 -. Fork .-> C2
+    M3 -. Fork .-> C3
+
+    C2 --> B1
+    B1 --> B2
 ```
 
 ---
